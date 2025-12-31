@@ -21,7 +21,7 @@ func RegisterRoutes(r chi.Router, users user.Repository, resources resource.Repo
 
 	uh := handlers.NewUserHandler(users)
 	rh := handlers.NewResourceHandler(resources)
-	bh := handlers.NewBookingHandler(bookings)
+	bh := handlers.NewBookingHandler(bookings, resources)
 
 	r.Route("/api/v1", func(api chi.Router) {
 		// Создание пользователя делаем без авторизации, чтобы получить UUID и дальше использовать X-User-ID.
@@ -36,9 +36,11 @@ func RegisterRoutes(r chi.Router, users user.Repository, resources resource.Repo
 			priv.Get("/resources", rh.List)
 			priv.Post("/resources", rh.Create)
 			priv.Get("/resources/{id}", rh.Get)
+			priv.Get("/resources/{id}/slots", bh.SuggestSlots)
 
 			// Bookings
 			priv.Post("/bookings", bh.Create)
+			priv.Get("/bookings", bh.List)
 			priv.Get("/bookings/{id}", bh.Get)
 			priv.Get("/resources/{id}/bookings", bh.ListByResource) // список броней ресурса
 			priv.Patch("/bookings/{id}/cancel", bh.Cancel)          // отмена брони

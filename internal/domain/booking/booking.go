@@ -13,3 +13,8 @@ type Booking struct {
 
 	CreatedAt time.Time
 }
+
+type Slot struct {
+	StartAt time.Time
+	EndAt   time.Time
+}
