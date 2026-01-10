@@ -2,7 +2,6 @@ package handlers
 
 import (
 	"encoding/json"
-	"log"
 	"net/http"
 	"strings"
 	"time"
@@ -52,8 +51,7 @@ func (h *UserHandler) Create(w http.ResponseWriter, r *http.Request) {
 
 	u := &user.User{Email: req.Email}
 	if err := h.users.Create(r.Context(), u); err != nil {
-		log.Printf("failed to create user: %v", err)
-		httputil.WriteError(w, http.StatusInternalServerError, httputil.CodeInternal, "internal error")
+		logAndWriteInternal(w, "failed to create user: %v", err)
 		return
 	}
 
